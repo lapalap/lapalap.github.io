@@ -10,10 +10,10 @@ papers:
     journal: The Fortieth Annual Conference on Neural Information Processing Systems · Poster
     url: https://openreview.net/forum?id=er0tG7a4Fo
     logo: neurips
-    summary: A feature’s strongest activations can hide part of what it represents.
-      We introduce PFAD to separate its behavior into meaningful components and
-      measure how many distinct concepts contribute, revealing structure missed
-      by standard inspection.
+    summary: How many concepts does a single neuron respond to? We fit a mixture
+      of affine experts to its responses in a shared vision-language space, then
+      use images and text to interpret each expert. This reveals patterns we’d
+      miss by looking only at the images that activate the neuron most strongly.
   bayesian:
     title: Explaining Bayesian Neural Networks
     authors: "<strong>Kirill Bykov</strong>, Marina M.-C. Höhne, Adelaida Creosteanu,
@@ -23,9 +23,10 @@ papers:
     journal: Transactions on Machine Learning Research
     url: https://arxiv.org/abs/2108.10346
     logo: tmlr
-    summary: A distribution of explanations reveals more than a single attribution map.
-      We extend attribution methods to Bayesian neural networks to study uncertainty
-      and variation in the evidence behind a prediction.
+    summary: We sample the weights of a Bayesian neural network and ask which parts
+      of the same image matter for its prediction each time. On tissue slides,
+      the resulting maps show which regions the model consistently relies on and
+      where the explanation varies across samples.
   noisegrad:
     title: NoiseGrad — Enhancing Explanations by Introducing Stochasticity to Model
       Weights
@@ -38,9 +39,9 @@ papers:
     url: https://ojs.aaai.org/index.php/AAAI/article/view/20561
     logo: aaai
     code: https://github.com/understandable-machine-intelligence-lab/NoiseGrad
-    summary: Adding noise to model weights can improve the explanations we extract.
-      NoiseGrad uses this idea to enhance both local attribution maps and global
-      feature visualizations with a simple, method-agnostic procedure.
+    summary: NoiseGrad adds random noise to a network’s weights and averages the
+      explanations from several runs. In our image tests, this helped attribution
+      maps put more weight on the object itself.
     links:
     - label: Twitter thread
       url: https://x.com/anna_hedstroem/status/1406922210279886849
@@ -56,9 +57,9 @@ papers:
     url: https://arxiv.org/abs/2311.13594
     logo: neurips
     code: https://github.com/lapalap/invert
-    summary: INVERT connects internal representations with interpretable concepts
-      without requiring segmentation masks. The method makes concept discovery scalable
-      while measuring conceptual alignment and statistical significance.
+    summary: INVERT searches for the label or combination of labels that best
+      predicts a neuron’s response across images. The labels can describe a whole
+      image, so there’s no need to outline each object by hand.
     links:
     - label: Twitter thread
       url: https://twitter.com/kirill_bykov/status/1729870541908213974
@@ -72,9 +73,9 @@ papers:
     url: https://arxiv.org/abs/2206.04530
     logo: tmlr
     code: https://github.com/lapalap/dora
-    summary: Unusual representations can point to hidden artifacts in a model.
-      With DORA, we find these outliers without a reference dataset and show how
-      they expose spurious features in vision models.
+    summary: DORA compares neurons by testing how they respond to each other’s
+      favorite images. Looking at the outliers in ImageNet classifiers led us to
+      neurons that detect watermarks.
     links:
     - label: Video
       url: https://youtu.be/k2tgN7YsjN8
@@ -88,9 +89,10 @@ papers:
     url: https://arxiv.org/abs/2405.20331
     logo: neurips
     code: https://github.com/lkopf/cosy
-    summary: CoSy tests whether a neuron’s textual explanation matches its behavior.
-      We generate examples of the described concepts and use the neuron’s activation
-      responses to evaluate explanation quality.
+    summary: A neuron description makes a prediction about which images should
+      activate it. CoSy turns the description into a prompt for an image generator,
+      then checks whether the neuron responds more strongly to those images than
+      to a set of controls.
     links:
     - label: Twitter thread
       url: https://x.com/kirill_bykov/status/1797981371597803851
@@ -105,9 +107,9 @@ papers:
     url: https://arxiv.org/abs/2506.15538
     logo: neurips
     code: https://github.com/lkopf/prism
-    summary: PRISM captures the multiple concepts encoded by LLM features rather
-      than compressing them into a single explanation. We evaluate these multi-concept
-      descriptions to make explanation quality and polysemanticity measurable.
+    summary: The passages that activate a language model feature can have several
+      themes. PRISM groups similar passages, gives each group a description, and
+      checks those descriptions against the feature’s responses to new text.
     links:
     - label: Twitter thread
       url: https://x.com/lkopf_ml/status/1935716619868688735
@@ -121,10 +123,10 @@ papers:
     journal: 'Machine Learning: Earth 1 (1), 015002'
     url: https://arxiv.org/abs/2504.07625
     logo: ml_earth
-    summary: Climate teleconnections provide useful structure for subseasonal European
-      weather forecasts. We incorporate these remote atmospheric signals into deep
-      learning models to improve predictions and examine the physical drivers of
-      weather regimes.
+    summary: We used tropical weather and winds in the stratosphere to forecast
+      European winter weather patterns up to six weeks ahead. Beyond week four,
+      our model beat the ECMWF forecasts in retrospective tests, with gains for
+      Scandinavian blocking and the Atlantic Ridge.
   watermarks:
     title: 'Mark My Words: Dangers of Watermarked Images in ImageNet'
     authors: "<strong>Kirill Bykov</strong>, Klaus-Robert Müller, Marina M.-C. Höhne"
@@ -134,9 +136,9 @@ papers:
     url: https://arxiv.org/abs/2303.05498
     logo: springer_nature
     code: https://github.com/lapalap/mark-my-words
-    summary: ImageNet models can rely on watermarks as shortcuts across multiple
-      classes. We locate the affected representations and show how targeted changes
-      can reduce reliance on these misleading cues.
+    summary: What do brooms and safes have in common? In ImageNet, some photos of
+      both carry the same kind of watermark. We found that classifiers use the
+      watermark as a clue and showed how to reduce its influence during fine-tuning.
     links:
     - label: Twitter thread
       url: https://x.com/kirill_bykov/status/1711320377740210272
@@ -150,9 +152,9 @@ papers:
     journal: Transactions on Machine Learning Research
     url: https://arxiv.org/abs/2201.10859
     logo: tmlr
-    summary: Bayesian neural networks learn different representations across posterior
-      samples. We visualize and measure this diversity to study its relationship
-      with predictive uncertainty.
+    summary: Sampling different weights from a Bayesian network changes what its
+      neurons respond to. We visualized those differences and found that models
+      with more varied features also tended to be more uncertain in their predictions.
   slingshots:
     title: Manipulating Feature Visualizations with Gradient Slingshots
     authors: Alexander Warnecke, Lukas Pirch, <strong>Kirill Bykov</strong>, Marina
@@ -163,9 +165,9 @@ papers:
     url: https://arxiv.org/abs/2401.06122
     logo: neurips
     code: https://github.com/dilyabareeva/grad-slingshot
-    summary: Feature visualizations can be manipulated without substantially changing
-      model performance. We demonstrate this vulnerability with Gradient Slingshots
-      and evaluate a defense for more reliable model auditing.
+    summary: Across several vision networks, we could make a feature visualization
+      converge on an image we chose in advance. The edited networks still
+      classified test images about as accurately as before.
     links:
     - label: Twitter thread
       url: https://x.com/di_lya/status/1749553403313672451
@@ -177,9 +179,10 @@ papers:
     journal: World Conference on Explainable Artificial Intelligence, 549-572
     url: https://link.springer.com/chapter/10.1007/978-3-031-44067-0_28
     logo: springer_nature
-    summary: Comparing functional and semantic relationships can uncover hidden
-      shortcuts. Our Function-Semantic Contrast Analysis uses this contrast to support
-      scalable bias discovery with less manual inspection.
+    summary: A photo of a fisherman was enough for an image classifier to predict
+      a fish, even with no fish in sight. We found this shortcut by looking for
+      labels that are far apart in meaning but produce similar responses in the
+      network.
   polylogue:
     title: Do LLMs Experience an Internal Polylogue? Investigating Reasoning through
       the Lens of Personas
@@ -191,9 +194,10 @@ papers:
     url: https://arxiv.org/abs/2605.09159
     logo: arxiv
     code: https://anonymous.4open.science/r/polylogue
-    summary: We trace LLM reasoning through persona directions, using these
-      interpretable signals to predict answer correctness and explore interventions
-      during generation.
+    summary: As a language model works through a question, its activations tend
+      to align with an “interpreter” persona early on and an “arbiter” near the
+      end. Steering these signals paragraph by paragraph improved accuracy in
+      three models and lowered it in the fourth.
   user-model:
     title: User Model Extraction via Belief Self-Distillation
     authors: Ali Holmov, Yiran Huang, <strong>Kirill Bykov</strong>, Zeynep Akata
@@ -202,10 +206,10 @@ papers:
     journal: arXiv preprint arXiv:2609.31603
     url: https://arxiv.org/abs/2609.31603
     logo: arxiv
-    summary: LLMs form a picture of the users they interact with. We propose Belief
-      Self-Distillation, an approach for extracting and causally editing these internal
-      user models. We show that changing inferred user intent alters refusal, even
-      when the request stays fixed.
+    summary: A language model forms a picture of the person it’s talking to.
+      Belief Self-Distillation lets us read and edit those beliefs. Changing the
+      model’s guess about a user’s intent changed how often it refused the same
+      request.
     code: https://github.com/holmov1/bsd-user-models
     links:
     - label: Project page
