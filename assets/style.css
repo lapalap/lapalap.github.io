@@ -57,7 +57,7 @@ img { display: block; max-width: 100%; height: auto; }
 @keyframes research-appear { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 .description { margin-top: 8px; }
 .resource-links { margin-top: 4px; gap: 0 16px; }
-.resource-links a, .authors { font-size: 13px; line-height: 20px; }
+.resource-links a, .authors, .affiliation { font-size: 13px; line-height: 20px; }
 .authors strong { font-weight: 500; color: var(--ink); }
 .logos { display: flex; flex-direction: column; align-items: flex-end; }
 .logo-link { display: block; width: 64px; height: 60px; }
