@@ -1,5 +1,19 @@
 ---
 papers:
+  pfad:
+    title: 'The PFAD Not Taken: Characterizing Polysemanticity via Feature Affine
+      Decomposition'
+    authors: "<strong>Kirill Bykov</strong>, Maria Alejandra Bravo, Laura Kopf, Zeynep
+      Akata"
+    venue: NeurIPS
+    year: 2026
+    journal: The Fortieth Annual Conference on Neural Information Processing Systems · Poster
+    url: https://openreview.net/forum?id=er0tG7a4Fo
+    logo: neurips
+    summary: A feature’s strongest activations can hide part of what it represents.
+      We introduce PFAD to separate its behavior into meaningful components and
+      measure how many distinct concepts contribute, revealing structure missed
+      by standard inspection.
   bayesian:
     title: Explaining Bayesian Neural Networks
     authors: "<strong>Kirill Bykov</strong>, Marina M.-C. Höhne, Adelaida Creosteanu,
@@ -193,11 +207,15 @@ papers:
       user models. We show that changing inferred user intent alters refusal, even
       when the request stays fixed.
     code: https://github.com/holmov1/bsd-user-models
+    links:
+    - label: Project page
+      url: https://holmov1.github.io/who-do-you-think-i-am/
 featured:
+- pfad
 - user-model
 - polylogue
-- prism
 research:
+- pfad
 - user-model
 - polylogue
 - prism
