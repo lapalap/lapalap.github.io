@@ -198,6 +198,34 @@ papers:
       to align with an “interpreter” persona early on and an “arbiter” near the
       end. Steering these signals paragraph by paragraph improved accuracy in
       three models and lowered it in the fourth.
+  image-datasets:
+    title: Detecting Fine-Grained Differences between Image Datasets
+    authors: Leander Girrbach, Alexander von Recum, <strong>Kirill Bykov</strong>,
+      Zeynep Akata
+    venue: arXiv
+    year: 2026
+    journal: arXiv preprint arXiv:2610.38547
+    url: https://arxiv.org/abs/2610.38547
+    logo: arxiv
+    summary: Which details turn up more often in one image collection than another?
+      We compare patches from both collections against a list of visual concepts,
+      then use a vision-language model to refine their descriptions. This helps
+      us spot differences that appear in only a few images.
+  thesis:
+    title: Explaining Representations in Deep Neural Networks
+    authors: <strong>Kirill Bykov</strong>
+    venue: TU Berlin
+    year: 2025
+    journal: Doctoral dissertation · Defended 21 July 2025
+    url: https://doi.org/10.14279/depositonce-25861
+    link_label: Thesis
+    logo: tub
+    summary: My PhD Thesis studies what neurons in vision models learn to recognize.
+      I show how to name the concepts a neuron responds to and trace a prediction
+      back to a small set of those concepts.
+    links:
+    - label: ProQuest
+      url: https://www.proquest.com/openview/d214e1fe5eeeba80baa5a5d0bb73476f/1?pq-origsite=gscholar&cbl=2026366&diss=y
   user-model:
     title: User Model Extraction via Belief Self-Distillation
     authors: Ali Holmov, Yiran Huang, <strong>Kirill Bykov</strong>, Zeynep Akata
@@ -217,14 +245,16 @@ papers:
 featured:
 - pfad
 - user-model
-- polylogue
+- image-datasets
 research:
 - pfad
 - user-model
+- image-datasets
 - polylogue
 - prism
 - slingshots
 - teleconnections
+- thesis
 - cosy
 - watermarks
 - invert

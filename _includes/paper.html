@@ -7,7 +7,7 @@
     <p class="journal">{{ paper.journal }}</p>
     <p class="description">{{ paper.summary }}</p>
     <div class="resource-links">
-      <a href="{{ paper.url }}">Paper<span class="sr-only">: {{ paper.title }}</span></a>
+      <a href="{{ paper.url }}">{{ paper.link_label | default: 'Paper' }}<span class="sr-only">: {{ paper.title }}</span></a>
       {% if paper.code %}<a href="{{ paper.code }}">Code<span class="sr-only">: {{ paper.title }}</span></a>{% endif %}
       {% for link in paper.links %}<a href="{{ link.url | escape }}">{{ link.label | escape }}<span class="sr-only">: {{ paper.title }}</span></a>{% endfor %}
     </div>
