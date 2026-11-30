@@ -1,10 +1,16 @@
 {% assign paper = include.paper %}
 <article class="entry">
-  <div class="entry-meta">{{ paper.venue }}<br><time datetime="{{ paper.year }}">{{ paper.year }}</time></div>
+  <div class="entry-meta">
+    {{ paper.venue }}<br>
+    {% if paper.defended %}
+    <time datetime="{{ paper.defended }}"><span class="sr-only">Defended </span>{{ paper.defended | date: '%-d %B %Y' }}</time>
+    {% else %}
+    <time datetime="{{ paper.year }}">{{ paper.year }}</time>
+    {% endif %}
+  </div>
   <div class="entry-content">
     <h3><a href="{{ paper.url }}">{{ paper.title }}</a></h3>
     <p class="authors">{{ paper.authors }}</p>
-    <p class="journal">{{ paper.journal }}</p>
     <p class="description">{{ paper.summary }}</p>
     <div class="resource-links">
       <a href="{{ paper.url }}">{{ paper.link_label | default: 'Paper' }}<span class="sr-only">: {{ paper.title }}</span></a>
