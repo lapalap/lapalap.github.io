@@ -1,4 +1,8 @@
 ---
+# Jekyll strips this block. The paper's own JSON header follows and must reach the browser intact.
+layout: null
+---
+---
 {
   "project_name": "PFAD",
   "description": "What the strongest activations of a vision neuron leave out, and how PFAD can recover recurring responses elsewhere in the distribution.",
