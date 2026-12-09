@@ -246,7 +246,9 @@ function makeBibtex(meta, paperUrl) {
   ];
   if (paperUrl) {
     const id = new URL(paperUrl).pathname.replace(/^\/(abs|pdf)\//, "").replace(/\.pdf$/, "");
-    lines.push(`  eprint = {${id}},`, "  archivePrefix = {arXiv},", `  url = {https://arxiv.org/abs/${id}},`);
+    lines.push(`  eprint = {${id}},`, "  archivePrefix = {arXiv},");
+    if (meta.primary_class) lines.push(`  primaryClass = {${meta.primary_class}},`);
+    lines.push(`  url = {https://arxiv.org/abs/${id}},`);
   }
   lines[lines.length - 1] = lines[lines.length - 1].replace(/,$/, "");
   lines.push("}");

@@ -537,11 +537,12 @@
       this.isolate(-1);
       this.setReveal(0, 0, 0);
       if (reduced.matches) return;
-      this.cancelIntro = animate(4700, (_, t) => {
-        const seconds = t * 4.7;
-        this.setReveal(ease(clamp((seconds - 1.65) / .95, 0, 1)),
-          ease(clamp(seconds - 2.85, 0, 1)),
-          ease(clamp((seconds - 3.85) / .85, 0, 1)));
+      const duration = 3600;
+      this.cancelIntro = animate(duration, (_, t) => {
+        const elapsed = t * duration;
+        this.setReveal(ease(clamp((elapsed - 1100) / 800, 0, 1)),
+          ease(clamp((elapsed - 2050) / 850, 0, 1)),
+          ease(clamp((elapsed - 2900) / 700, 0, 1)));
       });
     }
     setReveal(dog, vehicle, split) {

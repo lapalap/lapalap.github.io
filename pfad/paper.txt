@@ -24,7 +24,9 @@ layout: null
   ],
   "eyebrow": "NeurIPS 2026",
   "repository": "https://github.com/lapalap/pfad",
-  "citation_key": "bykov2026pfad"
+  "arxiv": "2612.12690",
+  "primary_class": "cs.LG",
+  "citation_key": "bykov2026pfadtakencharacterizingpolysemanticity"
 }
 ---
 
@@ -71,7 +73,7 @@ Neuron 417 in layer `mixed4d` of InceptionV1 looks like an emergency-vehicle det
 In SigLIP2 space the two expert directions are 73° apart. Figure 2 shows the images in the plane they span, alongside the activation distributions. The two groups overlap a lot in this plane, and the activation is what keeps them apart. The distributions show why the dogs are easy to miss: the dog expert tops out near 6σ, while the top images all sit near 9σ.
 
 <figure class="neuron-figure nf-wide" id="directions">
-  <pfad-plane data-src="./data/inceptionv1_417" data-names="Dogs;Various minivans"></pfad-plane>
+  <pfad-plane data-src="./data/inceptionv1_417" data-names="Dogs;Minivans"></pfad-plane>
   <figcaption><strong>Figure 2.</strong> Neuron <code>mixed4d:417</code> and its two experts in SigLIP2 space. Click an expert to show it alone.</figcaption>
 </figure>
 
