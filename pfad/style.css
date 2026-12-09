@@ -48,7 +48,7 @@ main{padding:var(--paper-top) 0 88px}
 .contents-list a{display:block;color:var(--muted)}
 .contents-list a:hover{color:var(--ink);text-decoration:none}
 @media(min-width:1280px){
-  .contents{display:block;position:fixed;top:38px;bottom:38px;left:max(24px,calc((100vw - 1600px)/2));width:clamp(170px,calc((100vw - 740px)/2 - 72px),230px);margin:0}
+  .contents{display:block;position:fixed;z-index:1;top:38px;bottom:38px;left:max(24px,calc((100vw - 1600px)/2));width:clamp(170px,calc((100vw - 740px)/2 - 72px),230px);margin:0}
   .contents details{height:100%}
   .contents summary{display:none}
   .contents-nav{position:relative;display:flex;flex-direction:column;height:calc(100dvh - 76px);padding:0}
