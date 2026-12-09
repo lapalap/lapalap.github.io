@@ -72,7 +72,7 @@ Neuron 417 in layer `mixed4d` of InceptionV1 appears to detect emergency vehicle
 
 <figure class="neuron-figure nf-wide" id="directions">
   <pfad-plane data-src="./data/inceptionv1_417" data-names="Dogs;Minivans"></pfad-plane>
-  <figcaption><strong>Figure 2.</strong> Neuron <code>mixed4d:417</code> and its two experts in SigLIP2 space. Click an expert to show it alone.</figcaption>
+  <figcaption><strong>Figure 2.</strong> Neuron <code>mixed4d:417</code> and its two experts in SigLIP2 space. Click an expert to show it alone; hover over a point to see its image.</figcaption>
 </figure>
 
 ## Measuring Polysemanticity: Effective Decomposition Rank {#edr}

@@ -445,8 +445,10 @@
       const names = (this.dataset.names || "").split(";").filter(Boolean);
       D.experts.forEach((e, k) => { e.label = names[k] || e.name; e.color = [TEAL, COPPER][k] || INK; });
       this.sp = sprite(this.dataset.src, D);
-      this.spRows = spriteRows(D, [...D.top, ...D.experts.flatMap(e => e.examples), ...(D.anchors || []).flat()].map(t => t.tile));
       const P = D.points;
+      this.hoverTiles = new Map(P.hover || []);      // point index -> sprite tile, for the sampled points that show their image
+      this.spRows = spriteRows(D, [...D.top, ...D.experts.flatMap(e => e.examples), ...(D.anchors || []).flat()].map(t => t.tile)
+        .concat([...this.hoverTiles.values()]));
       this.n = P.a.length;
       this.amax = Math.max(...P.a);
       this.order = Array.from({length: this.n}, (_, i) => i).sort((i, j) => P.c[i] - P.c[j]);
@@ -458,6 +460,8 @@
       this.isolated = -1;
       this.reveal = [0, 0];
       this.histSplit = 0;
+      this.hover = -1;
+      this.sx = new Float32Array(this.n).fill(-1e4); this.sy = new Float32Array(this.n).fill(-1e4);
 
       const layout = el("div", "nf-plane-layout");
       const rows = el("div", "nf-plane-rows");
@@ -485,6 +489,13 @@
 
       this.canvasStage = stage(stageWrap, "nf-plane", (c, w, h) => this.render(c, w, h));
       this.canvasStage.canvas.setAttribute("role", "img");
+      if (this.hoverTiles.size) {
+        this.tip = el("div", "nf-tip");
+        this.tip.hidden = true;
+        stageWrap.append(this.tip);
+        this.canvasStage.canvas.addEventListener("pointermove", e => this.pick(e));
+        this.canvasStage.canvas.addEventListener("pointerleave", () => this.setHover(-1));
+      }
       const [a, b] = D.experts;
       this.planeDescription = `The same images colored by expert. The ${a.label} and ${b.label} directions are about ${Math.round(D.plane.angle)} degrees apart.`;
       await this.sp.ready;
@@ -697,8 +708,10 @@
       for (const i of this.byAct) {
         if (!this.visible(i)) continue;
         const [x, y] = S(P.x[i], P.y[i]);
+        this.sx[i] = x; this.sy[i] = y;
         dot(c, x, y, scale * (.8 + 2.6 * (P.a[i] / this.amax) ** 1.6), palette[P.e[i]] || GREY, allocAlpha(P.c[i]) * .9);
       }
+      if (this.hover >= 0 && this.visible(this.hover)) ring(c, [this.sx[this.hover], this.sy[this.hover]]);
       const span = Math.hypot(fx1 - fx0, fy1 - fy0), labels = [];
       D.plane.experts.forEach((g, k) => {
         const progress = this.reveal[k];
@@ -740,6 +753,34 @@
       });
       const origin = this.isolated < 0 ? Math.max(...this.reveal) : this.reveal[this.isolated];
       if (origin) dot(c, ox, oy, 3.2, INK, origin);
+    }
+    // hover: the nearest sampled point that carries an image
+    pick(ev) {
+      const r = this.canvasStage.canvas.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top;
+      let best = -1, bd = (ev.pointerType === "touch" ? 22 : 14) ** 2;
+      for (const i of this.hoverTiles.keys()) {
+        if (!this.visible(i)) continue;
+        const d = (this.sx[i] - mx) ** 2 + (this.sy[i] - my) ** 2;
+        if (d < bd) { bd = d; best = i; }
+      }
+      this.setHover(best);
+    }
+    setHover(i) {
+      if (i === this.hover) return;
+      this.hover = i;
+      this.redraw();
+      if (i < 0) { this.tip.hidden = true; return; }
+      const P = this.data.points, k = P.e[i], expert = this.data.experts[k];
+      this.tip.replaceChildren(tileDiv(this.sp, this.hoverTiles.get(i), this.spRows));
+      const text = el("div");
+      text.append(el("b", "", `activation ${P.a[i].toFixed(1)}σ`));
+      if (expert && this.reveal[k] === 1) {
+        const who = el("span", "", "expert: ");
+        who.append(Object.assign(el("em", "", expert.label), {style: `color:${expert.color}`}));
+        text.append(el("br"), who);
+      }
+      this.tip.append(text);
+      placeTip(this.tip, this.sx[i], this.sy[i], this.canvasStage.w, this.canvasStage.h);
     }
     // expert name in a filled pill just past the arrow tip, kept inside the frame
     pill(c, text, tx, ty, v, color, alpha, [x0, x1, y0, y1]) {
