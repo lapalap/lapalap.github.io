@@ -79,8 +79,13 @@ article .abstract h2{justify-content:center;margin-bottom:1rem;font-size:1.08rem
 article .abstract p{text-align:justify}
 article .keywords{max-width:640px;margin:1.15rem auto 0;font-size:.86rem}
 article .keywords strong{color:var(--accent)}
-article .with-initial{min-height:4.6rem}
-article .with-initial::first-letter{float:left;margin:.08rem .43rem .05rem 0;color:var(--accent);font:5.7rem/4.6rem GoudyInitialen,Pagella,serif}
+article .with-initial{min-height:3lh}
+article .with-initial::first-letter{
+  float:left;
+  margin:.06rem .43rem 0 0;
+  color:var(--accent);
+  font:5rem/4.35rem GoudyInitialen,Pagella,serif;
+}
 article p code{padding:.04em .2em;background:var(--surface)}
 article pre{margin:1.2rem 0 1.4rem;padding:1rem 1.1rem;border-left:2px solid var(--accent);background:var(--surface);line-height:1.45;font-size:.82rem}
 article pre code{font-size:inherit}
@@ -168,7 +173,7 @@ a.preview-trigger:is(:hover,:focus-visible){background-color:var(--accent-wash)}
 [data-variable]{border-radius:2px;cursor:help;transition:color .16s ease,background-color .16s ease}
 [data-variable].is-variable-highlighted{color:var(--accent);background:var(--accent-wash);box-shadow:0 0 0 2px var(--accent-wash)}
 .math-error{display:inline-block;padding:.4rem;color:var(--accent);font:.8rem/1.5 ui-monospace,monospace;white-space:pre-wrap}
-@media(max-width:620px){:root{font-size:16px}.page{--paper-top:32px;width:min(calc(100% - 36px),var(--width))}.paper-head h1{font-size:clamp(2.05rem,8vw,2.7rem)}.authors{margin-top:1.45rem}.resource-links{gap:.6rem 1.25rem}article .abstract p{text-align:left}article .with-initial::first-letter{font-size:5rem;line-height:4rem}.citation-panel{margin-top:4rem;padding:1.25rem .9rem 1rem}.citation-toolbar>div{gap:.65rem}}
+@media(max-width:620px){:root{font-size:16px}.page{--paper-top:32px;width:min(calc(100% - 36px),var(--width))}.paper-head h1{font-size:clamp(2.05rem,8vw,2.7rem)}.authors{margin-top:1.45rem}.resource-links{gap:.6rem 1.25rem}article .abstract p{text-align:left}.citation-panel{margin-top:4rem;padding:1.25rem .9rem 1rem}.citation-toolbar>div{gap:.65rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 @media print{:root{font-size:11pt}.page{--paper-top:28pt;width:100%;max-width:460pt}.contents,.resource-links,.citation-panel,.page-footer,.heading-copy,.margin-preview,.equation-legend{display:none}a{background:none}}
 @media print{.annotation-source::details-content{content-visibility:visible}.annotation-body{display:block!important}.annotation-source summary::after{display:none}}
