@@ -8,12 +8,15 @@ papers:
     venue: NeurIPS
     year: 2026
     journal: The Fortieth Annual Conference on Neural Information Processing Systems · Poster
-    url: https://openreview.net/forum?id=er0tG7a4Fo
+    url: https://arxiv.org/abs/2612.12690
     logo: neurips
     summary: How many concepts does a single neuron respond to? We fit a mixture
       of affine experts to its responses in a shared vision-language space, then
       use images and text to interpret each expert. This reveals patterns we’d
       miss by looking only at the images that activate the neuron most strongly.
+    links:
+    - label: Project page
+      url: https://kirill-bykov.com/pfad/
   bayesian:
     title: Explaining Bayesian Neural Networks
     authors: "<strong>Kirill Bykov</strong>, Marina M.-C. Höhne, Adelaida Creosteanu,
