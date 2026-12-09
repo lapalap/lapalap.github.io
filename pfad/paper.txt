@@ -26,7 +26,7 @@ layout: null
   "repository": "https://github.com/lapalap/pfad",
   "arxiv": "2612.12690",
   "primary_class": "cs.LG",
-  "citation_key": "bykov2026pfadtakencharacterizingpolysemanticity"
+  "citation_key": "bykov2026pfad"
 }
 ---
 
