@@ -5,7 +5,7 @@ layout: null
 ---
 {
   "project_name": "PFAD",
-  "description": "What the strongest activations of a vision neuron leave out, and how PFAD can recover recurring responses elsewhere in the distribution.",
+  "description": "Webpage for the NeurIPS 2026 paper. PFAD allows to decompose arbitrarty feature's activations into clear monosemantic components.",
   "title": "The PFAD Not Taken",
   "subtitle": "Characterizing Polysemanticity via Feature Affine Decomposition",
   "year": "2026",
@@ -34,13 +34,13 @@ layout: null
   <pfad-projection></pfad-projection>
 </figure>
 
-<p class="tldr"><strong>TL;DR</strong> The images that excite a neuron most show only part of what it responds to. PFAD fits the neuron’s response across all images with a few simple experts, one per pattern, and describes each expert with example images and words. A single number, the effective decomposition rank, tells you how many distinct patterns a neuron carries.</p>
+<p class="tldr"><strong>TL;DR</strong> To understand the function of a feature (neuron) most activating examples are often misleading. We propopse PFAD, method that allows to decompose activations of neurons into monosemantic components. We also propose EDR -- Effective Decomposition Rank that can allows to measure how polysemantic feature is.</p>
 
-The usual way to find out what a neuron in a vision model does is to show it a large set of images and look at the handful that excite it most. That is a bit like studying the ground beneath a city by looking only at its biggest earthquakes. The big ones are hard to miss, but most of the activity underground comes as small tremors that no one feels, and those tremors can trace faults the big quakes never touch. Neurons are similar. A unit whose top images are all ambulances can also respond, a little more weakly but very reliably, to dogs. The dogs never make the top ten, so you would not think to look for them. PFAD is a way to listen to the tremors too.
+Neurons and features in deep neural networks (DNNs) are known to be polysemantic; however, this fact has recently been called into [question](https://already-clean.goodfire.com/). To figure out what neurons do in DNNs, people usually look at data points that elicit the highest activations of the features. Yet, this approach only looks at a fraction of a feature’s behavior, and researchers can overlook patterns at moderate activation levels. We approach polysemanticity from a functional perspective, asking whether a feature’s activations are better explained by different local functions across subsets of the data than by a single "global" function. We do this by decomposing this behavior into affine readouts in a reference (vision-language embedding) space, allowing us to characterize and interpret distinct response patterns across the data distribution.
 
-## How PFAD works {#method}
+## Method {#method}
 
-For every image $x$, PFAD uses two things we already have: the neuron’s activation $\var{activation}{y(x)}$ and an embedding $\var{embedding}{z(x)}$ of the image from a separate encoder such as SigLIP2. The embedding gives us coordinates in which to describe images. PFAD approximates the neuron with a few *experts*, each a linear function of the embedding, and a gate $\var{assignment}{h}$ that picks one expert for every image:
+Given a dataset, for every image $x$, PFAD uses two things we already have: the neuron’s activation $\var{activation}{y(x)}$ and an embedding $\var{embedding}{z(x)}$ of the image from a separate encoder such as SigLIP2. This embedding gives us coordinates in which to describe images. PFAD approximates the neuron with a few *experts*, each a linear function of the embedding, and a gate $\var{assignment}{h}$ that picks one expert for every image:
 
 :::equation approx How PFAD approximates the neuron
 \var{activation}{y(x)} \approx \var{direction}{w}_{\var{assignment}{h(x,y)}}^\top \var{embedding}{z(x)} + \var{offset}{b}_{\var{assignment}{h(x,y)}}
@@ -66,20 +66,18 @@ There is one twist. The gate looks at the activation $y$, not just at the embedd
 
 Once the experts are fit, we name them. We average the embeddings of each expert’s top images and, when the encoder also embeds text, look up the nearest words in a large vocabulary. With an image-only encoder, the example images do the talking.
 
-## The ambulance neuron that likes dogs {#example-dogs}
+## Example: InceptionV1:mixed4d {#example-dogs}
 
-Neuron 417 in layer `mixed4d` of InceptionV1 looks like an emergency-vehicle detector. Its five strongest ImageNet images are an RV, a police car, and three ambulances. When we fit PFAD on all 1.28 million training images, it splits the neuron into two experts. One covers vans. The other, which takes two thirds of the images, covers dogs. Together they explain 81% of the variance on held-out images. A vision-language model shown each expert’s top images calls them “black and tan dogs” and “various minivans and a dog” (a dingo slipped into the vans). The closest words are “Bernese mountain dog” and “minivan.”
-
-In SigLIP2 space the two expert directions are 73° apart. Figure 2 shows the images in the plane they span, alongside the activation distributions. The two groups overlap a lot in this plane, and the activation is what keeps them apart. The distributions show why the dogs are easy to miss: the dog expert tops out near 6σ, while the top images all sit near 9σ.
+Neuron 417 in layer `mixed4d` of InceptionV1 appears to detect emergency vehicles based on its top-activating images. Yet, fitting PFAD on all 1.28 million ImageNet training images reveals two experts, corresponding to dogs and minivans, that together explain 81% of the variance on held-out images. Figure 2 shows the images projected onto the plane spanned by the two expert directions (73° apart in SigLIP2 space), alongside their activation distributions. The dog expert reaches only 6σ compared to 9σ for the top-activating images, illustrating why this response pattern is easily overlooked.
 
 <figure class="neuron-figure nf-wide" id="directions">
   <pfad-plane data-src="./data/inceptionv1_417" data-names="Dogs;Minivans"></pfad-plane>
   <figcaption><strong>Figure 2.</strong> Neuron <code>mixed4d:417</code> and its two experts in SigLIP2 space. Click an expert to show it alone.</figcaption>
 </figure>
 
-## How many patterns? {#edr}
+## Measuring Polysemanticity: Effective Decomposition Rank {#edr}
 
-Counting experts is not the same as counting patterns. Two experts can cover nearly the same images, and an expert that takes 1% of the images should not count as much as one that takes half. The *effective decomposition rank* (EDR) accounts for both. It weights each expert by its share of the images and compares experts through representative embeddings, the normalized mean embedding of each expert’s top images:
+The number of experts alone is not a reliable measure of polysemanticity: two experts may capture similar concepts, and some experts may account for substantially fewer images than others. To account for both factors, we introduce the *effective decomposition rank* (EDR). It weights each expert by its share of the data and measures semantic similarity between experts using their representative embeddings, defined as the normalized mean embeddings of their top-activating images:
 
 :::equation edr Effective decomposition rank
 \begin{gathered}
@@ -88,14 +86,16 @@ Counting experts is not the same as counting patterns. Two experts can cover nea
 \end{gathered}
 :::
 
-EDR is 1 when all experts point the same way, and $K$ when $K$ experts take equal shares and point in unrelated directions. That makes it a rough gauge of how monosemantic a neuron is: the closer to 1, the more the neuron sticks to one thing. Like the experts, EDR lives in the chosen embedding space, so compare values only under the same encoder. The dog and van experts above have an EDR of 1.49. Figure 3 lets you try other pairs.
+EDR ranges from 1, when all experts have identical representative embeddings, to $K$, when $K$ equally used experts have mutually orthogonal representative embeddings. Higher values indicate greater polysemanticity. For example, the neuron responding to dogs and minivans discussed above has an EDR of 1.49. Figure 3 illustrates how EDR changes with expert usage and semantic similarity.
 
 <figure class="neuron-figure" id="edr-demo">
   <pfad-edr></pfad-edr>
   <figcaption><strong>Figure 3.</strong> EDR for two experts. Drag the copper arrow; the last preset is neuron 417.</figcaption>
 </figure>
 
-## A neuron with many faces {#example-faces}
+EDR is not an absolute measure of polysemanticity: its value depends on the experimental settings, but it allows for meaningful comparisons under the same settings.
+
+## Example: InceptionV1:mixed4e {#example-faces}
 
 Some neurons need more than two experts. Neuron 55 in layer `mixed4e` of InceptionV1 responds to old cars, arctic foxes, kittens, red pandas, and a few more things. Figure 4 shows PFAD fits of this neuron with one to ten experts. One expert explains half of the variance on held-out images (R² = 0.50). Seven explain 88%. Their EDR is only 2.18, though. Two experts share the cars and five share the furry animals, so the neuron carries roughly two broad patterns, each split into finer ones.
 
@@ -106,13 +106,9 @@ The second slider controls how hard PFAD works during fitting to keep rarely use
   <figcaption><strong>Figure 4.</strong> Neuron <code>mixed4e:55</code> with one to ten experts. Height is activation, color is expert.</figcaption>
 </figure>
 
-## How well does it work? {#evaluation}
+## Evaluation {#evaluation}
 
-To check that PFAD finds patterns that are really there, we built neurons whose ingredients we know. Each synthetic neuron mixes up to five ImageNet classes, scored by CLIP and combined either with a max (fire if any class is present) or with a random weighted sum. Given the right number of experts, PFAD generally recovers the source classes better than clustering the top images. When PFAD picks the number of experts itself, the average EDR rises with the number of classes mixed in.
-
-The harder test is the one from the introduction. We built neurons with three ingredients, one of which produces only moderate activations and never appears among the top 100 images, although it covers roughly a quarter to a third of the data. PFAD recovers this hidden ingredient with a recall of 0.63 and 0.43 in two settings, against 0.40 and 0.05 for the best clustering baseline. It does not always find it, but it finds it far more often than a look at the top would.
-
-On real neurons, we asked whether the experts are easier to describe than the neurons they come from. We took 50 neurons from each of five vision models, labeled every expert with its nearest vocabulary term, and scored the labels with CoSy. CoSy generates images from a label with a text-to-image model and checks how strongly the neuron responds to them compared with natural control images. AUC measures how well the two sets of images separate, and MAD how far apart their mean activations are. Table 1 compares PFAD’s best expert per neuron with three methods that give each neuron a single label.
+We evaluate whether PFAD experts are easier to describe than the original neurons using CoSy, a framework that assesses textual explanations through image generation. Table 1 compares the best expert of each neuron with three established neuron-labeling methods across five vision models. PFAD achieves comparable or better explanation quality across most models.
 
 <figure class="nf-table" id="cosy-table">
   <figcaption><strong>Table 1.</strong> CoSy scores on 50 neurons per model (higher is better). PFAD uses its best expert per neuron.</figcaption>
@@ -136,9 +132,7 @@ On real neurons, we asked whether the experts are easier to describe than the ne
   </div>
 </figure>
 
-PFAD’s best expert is at or near the top for every model. The single-label methods each have a weak spot: CLIP-Dissect drops to an AUC of 0.78 on ViT-B/16, INVERT to 0.73 on DINO, and MILAN trails everywhere. Taking the best of several labels is a generous comparison, so we also looked at the worst expert of each neuron. On average it still scores above chance for every model except ViT-B/16.
-
-The experts are also more monosemantic than the neurons they come from. We computed five standard monosemanticity scores on each neuron and on each of its experts (Figure 5). Four of the five go up, embedding similarity by 40%, and the fifth, MS, barely moves. These scores are measured in SigLIP2, the space PFAD was fit in. In a separate space (InceptionV3 features), three of the gains remain, though they are smaller.
+We further evaluate the monosemanticity of individual experts using five established metrics. As shown in Figure 5, PFAD improves four out of five metrics relative to the original neurons, with the largest improvement in embedding similarity (+40.3%).
 
 <figure class="neuron-figure" id="mono-fig">
   <div class="nf-hbars" role="img" aria-label="Relative change of five monosemanticity scores from neurons to their PFAD experts: embedding similarity +40.3%, Mono +16.2%, Win Rate +9.0%, Clarity +7.2%, MS −0.6%.">
@@ -151,9 +145,15 @@ The experts are also more monosemantic than the neurons they come from. We compu
   <figcaption><strong>Figure 5.</strong> Monosemanticity scores of PFAD experts relative to the original neurons.</figcaption>
 </figure>
 
+The full paper provides more evaluations on synthetic neurons, the recovery of response patterns at different activation levels, and the robustness of PFAD across different experimental settings -- check it out!
+
 ## Conclusion {#conclusion}
 
-The strongest images of a neuron are a small and biased sample of what it does. PFAD looks at the whole range of activations, splits the response into a few experts with example images and words, and sums up the result with EDR. The experts depend on the image encoder and on a few fitting choices, so read them as hypotheses to check against the images, not as final labels. And because the gate uses the activation, PFAD describes a neuron on images you already have; it does not predict which expert a new image will use. For the details, the evaluation on synthetic and real neurons, and many more examples, read <a class="paper-link">the full paper on arXiv</a>.
+A neuron's top-activating images tell only part of its story. With PFAD, we show that neurons can exhibit unexpected behavior at moderate activation levels. We also now can decompose their activations into more monosemantic components and quantify polysemanticity -- with EDR.
+
+Are neural networks already clean? Well, not quite. Our results suggest that finding a single interpretable concept that captures a feature's behavior across the entire data distribution is often difficult.
+
+See <a class="paper-link">the full paper</a> for further discussion.
 
 ## Notes
 
