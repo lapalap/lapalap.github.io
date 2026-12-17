@@ -1,5 +1,18 @@
 ---
 papers:
+  tts-explain:
+    title: 'Keep Features Dense and Explanations Sparse: Adaptive Interpretability at Test Time'
+    authors: "<strong>Kirill Bykov</strong>, Shanghua Liu, Sebastian Lapuschkin,
+      Klaus-Robert Müller, Marina Höhne"
+    venue: ICLR
+    year: 2027
+    journal: The Fifteenth International Conference on Learning Representations
+    url: https://openreview.net/forum?id=0uhzMXFKjp
+    logo: iclr
+    summary: We train TTS-AE to learn dense features. Across three vision models,
+      they were more interpretable on average than features from the sparse
+      autoencoders we tested. We introduce Test-Time Sparsification (TTS) to
+      explain each image with fewer active concepts at the same reconstruction quality.
   pfad:
     title: 'The PFAD Not Taken: Characterizing Polysemanticity via Feature Affine
       Decomposition'
@@ -246,10 +259,12 @@ papers:
     - label: Project page
       url: https://holmov1.github.io/who-do-you-think-i-am/
 featured:
+- tts-explain
 - pfad
 - user-model
 - image-datasets
 research:
+- tts-explain
 - pfad
 - user-model
 - image-datasets
