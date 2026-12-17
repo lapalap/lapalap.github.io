@@ -34,7 +34,7 @@ layout: null
   <pfad-projection></pfad-projection>
 </figure>
 
-<p class="tldr"><strong>TL;DR</strong> To understand the function of a feature (neuron) most activating examples are often misleading. We propopse PFAD, method that allows to decompose activations of neurons into monosemantic components. We also propose EDR -- Effective Decomposition Rank that can allows to measure how polysemantic feature is.</p>
+<p class="tldr"><strong>TL;DR</strong> Looking only at a neuron’s strongest responses can hide other patterns it detects. PFAD separates the neuron’s responses into interpretable components. In one neuron that seemed to detect emergency vehicles, PFAD revealed distinct responses to dogs and minivans. Effective Decomposition Rank (EDR) estimates how many distinct concepts a neuron responds to.</p>
 
 Neurons and features in deep neural networks (DNNs) are known to be polysemantic; however, this fact has recently been called into [question](https://already-clean.goodfire.com/). To figure out what neurons do in DNNs, people usually look at data points that elicit the highest activations of the features. Yet, this approach only looks at a fraction of a feature’s behavior, and researchers can overlook patterns at moderate activation levels. We approach polysemanticity from a functional perspective, asking whether a feature’s activations are better explained by different local functions across subsets of the data than by a single "global" function. We do this by decomposing this behavior into affine readouts in a reference (vision-language embedding) space, allowing us to characterize and interpret distinct response patterns across the data distribution.
 
