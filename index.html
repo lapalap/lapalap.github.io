@@ -43,7 +43,7 @@ title: Kirill Bykov | Mechanistic Interpretability Researcher
         {% if item.description %}<p class="description">{{ item.description }}</p>{% endif %}
       </div>
       <div class="logos">
-        {% for logo in item.logos %}<a href="{{ logo.url }}" class="logo-link" aria-label="{{ logo.label }}"><svg width="64" height="60" aria-hidden="true"><use href="{{ '/assets/logos.svg' | relative_url }}#{{ logo.id }}"></use></svg></a>{% endfor %}
+        {% for logo in item.logos %}<a href="{{ logo.url }}" class="logo-link" aria-label="{{ logo.label }}"><svg width="64" height="60" aria-hidden="true"><use href="{{ '/assets/logos.svg' | relative_url }}?v={{ site.time | date: '%s' }}#{{ logo.id }}"></use></svg></a>{% endfor %}
       </div>
     </article>
     {% endfor %}

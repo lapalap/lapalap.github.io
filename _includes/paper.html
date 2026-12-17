@@ -19,6 +19,6 @@
     </div>
   </div>
   <div class="logos">
-    <a href="{{ paper.url }}" class="logo-link" aria-label="{{ paper.title | escape }} ({{ paper.venue }})"><svg width="64" height="60" aria-hidden="true"><use href="{{ '/assets/logos.svg' | relative_url }}#{{ paper.logo }}"></use></svg></a>
+    <a href="{{ paper.url }}" class="logo-link" aria-label="{{ paper.title | escape }} ({{ paper.venue }})"><svg width="64" height="60" aria-hidden="true"><use href="{{ '/assets/logos.svg' | relative_url }}?v={{ site.time | date: '%s' }}#{{ paper.logo }}"></use></svg></a>
   </div>
 </article>
